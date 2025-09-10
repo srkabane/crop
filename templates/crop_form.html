@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop Recommendation</title>
+</head>
+<body>
+    <h1>Crop Recommendation</h1>
+    <p>Welcome, {{ username }}!</p>
+    {% if message %}
+        <p style="color:red;">{{ message }}</p>
+    {% endif %}
+    <form method="post">
+        <label for="N">Nitrogen (N):</label><br>
+        <input type="text" id="N" name="N" required><br>
+        <label for="P">Phosphorus (P):</label><br>
+        <input type="text" id="P" name="P" required><br>
+        <label for="K">Potassium (K):</label><br>
+        <input type="text" id="K" name="K" required><br>
+        <label for="temperature">Temperature (°C):</label><br>
+        <input type="text" id="temperature" name="temperature" required><br>
+        <label for="humidity">Humidity (%):</label><br>
+        <input type="text" id="humidity" name="humidity" required><br>
+        <label for="ph">pH:</label><br>
+        <input type="text" id="ph" name="ph" required><br>
+        <label for="rainfall">Rainfall (mm):</label><br>
+        <input type="text" id="rainfall" name="rainfall" required><br><br>
+        <input type="submit" value="Get Recommendation">
+    </form>
+    {% if crop %}
+        <h2>Recommended Crop: {{ crop }}</h2>
+        {% if image %}
+            <img src="{{ image }}" alt="{{ crop }}">
+        {% endif %}
+    {% endif %}
+    <p><a href="/">Back to Home</a></p>
+</body>
+</html>

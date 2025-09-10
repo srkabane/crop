@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request, redirect, session, url_for, flash
 import pickle
 import sqlite3
+from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
 app.secret_key = 'your_secret_key'
@@ -41,7 +42,7 @@ def login():
         cursor.execute("SELECT password FROM users WHERE email_or_phone = ?", (identifier,))
         row = cursor.fetchone()
         conn.close()
-        if row and row[0] == pwd:
+        if row and check_password_hash(row[0], pwd):
             session['user'] = identifier
             return redirect('/crop-form')
         else:
@@ -59,7 +60,8 @@ def signup():
         if cursor.fetchone():
             conn.close()
             return render_template('signup.html', message='User already exists')
-        cursor.execute("INSERT INTO users (email_or_phone, password) VALUES (?, ?)", (identifier, pwd))
+        hashed_pwd = generate_password_hash(pwd)
+        cursor.execute("INSERT INTO users (email_or_phone, password) VALUES (?, ?)", (identifier, hashed_pwd))
         conn.commit()
         conn.close()
         return redirect('/login')
@@ -74,7 +76,8 @@ def forgot_password():
         cursor = conn.cursor()
         cursor.execute("SELECT * FROM users WHERE email_or_phone = ?", (identifier,))
         if cursor.fetchone():
-            cursor.execute("UPDATE users SET password = ? WHERE email_or_phone = ?", (new_pwd, identifier))
+            hashed_pwd = generate_password_hash(new_pwd)
+            cursor.execute("UPDATE users SET password = ? WHERE email_or_phone = ?", (hashed_pwd, identifier))
             conn.commit()
             conn.close()
             return redirect('/login')

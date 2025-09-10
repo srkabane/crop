@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home</title>
+</head>
+<body>
+    <h1>Welcome, {{ user }}!</h1>
+    <p>This is the home page.</p>
+    <ul>
+        {% if user == 'Guest' %}
+        <li><a href="/login">Login</a></li>
+        <li><a href="/signup">Sign Up</a></li>
+        {% else %}
+        <li><a href="/crop-form">Recommend Crop</a></li>
+        <li><a href="/pest-disease">Pest and Disease</a></li>
+        <li><a href="/soil-health">Soil Health</a></li>
+        <li><a href="/weather-prediction">Weather Prediction</a></li>
+        <li><a href="/logout">Logout</a></li>
+        {% endif %}
+    </ul>
+</body>
+</html>
