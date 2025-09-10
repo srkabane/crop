@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Soil Health Analysis</title>
+</head>
+<body>
+    <h2>Soil Health Analysis</h2>
+    <p><a href="/crop-form">Back to Crop Recommendation</a></p>
+
+    <form method="post" action="/soil-health">
+        <label for="ph">pH:</label><br>
+        <input type="text" id="ph" name="ph" required><br>
+        <label for="N">Nitrogen (N) (ppm):</label><br>
+        <input type="text" id="N" name="N" required><br>
+        <label for="P">Phosphorus (P) (ppm):</label><br>
+        <input type="text" id="P" name="P" required><br>
+        <label for="K">Potassium (K) (ppm):</label><br>
+        <input type="text" id="K" name="K" required><br><br>
+        <input type="submit" value="Analyze Soil Health">
+    </form>
+
+    {% if analysis %}
+        <h3>Soil Health Analysis:</h3>
+        <pre>{{ analysis }}</pre>
+    {% endif %}
+
+    {% if message %}
+        <p style="color:red;">{{ message }}</p>
+    {% endif %}
+</body>
+</html>

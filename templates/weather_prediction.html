@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather-based Crop Prediction</title>
+</head>
+<body>
+    <h2>Weather-based Crop Prediction</h2>
+    <p><a href="/crop-form">Back to Crop Recommendation</a></p>
+
+    <form method="post" action="/weather-prediction">
+        <label for="temperature">Temperature (°C):</label><br>
+        <input type="text" id="temperature" name="temperature" required><br>
+        <label for="rainfall">Rainfall (mm):</label><br>
+        <input type="text" id="rainfall" name="rainfall" required><br>
+        <label for="soil_type">Soil Type:</label><br>
+        <select id="soil_type" name="soil_type">
+            <option value="Sandy">Sandy</option>
+            <option value="Loamy">Loamy</option>
+            <option value="Clay">Clay</option>
+            <option value="Red">Red</option>
+        </select><br><br>
+        <input type="submit" value="Predict Crops">
+    </form>
+
+    {% if crops %}
+        <h3>Suggested Crops:</h3>
+        <ul>
+            {% for crop in crops %}
+                <li>{{ crop }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if message %}
+        <p style="color:red;">{{ message }}</p>
+    {% endif %}
+</body>
+</html>
